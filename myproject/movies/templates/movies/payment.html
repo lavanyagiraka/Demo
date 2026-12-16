@@ -1,0 +1,33 @@
+{% extends 'movies/base.html' %}
+{% block title %}Payment · {{ show.movie.title }}{% endblock %}
+{% block content %}
+<section class="container page-wrap narrow-wrap">
+  <a class="back-link" href="{% url 'book-show' show.pk %}">← Change seats</a>
+  <div class="page-heading">
+    <span class="eyebrow">ONE LAST STEP</span>
+    <h1>Review & pay</h1>
+    <p>Your payment is simulated for this demo. No real payment details are collected.</p>
+  </div>
+  <div class="payment-card">
+    <div class="summary-movie">
+      <div class="summary-icon">✦</div>
+      <div><strong>{{ show.movie.title }}</strong><span>{{ show.theatre.name }} · {{ show.theatre.location }}</span><span>{{ show.starts_at|date:'D, M j · g:i A' }}</span></div>
+    </div>
+    <div class="summary-line"><span>Seats</span><strong>{{ selected_seats|join:', ' }}</strong></div>
+    <div class="summary-line"><span>{{ selected_seats|length }} ticket{{ selected_seats|length|pluralize }} × ₹{{ show.ticket_price|floatformat:2 }}</span><strong>₹{{ total_price|floatformat:2 }}</strong></div>
+    <div class="summary-total"><span>Total payable</span><strong>₹{{ total_price|floatformat:2 }}</strong></div>
+    <form method="post" action="{% url 'confirm-booking' %}" class="payment-form">
+      {% csrf_token %}
+      {{ payment_form.show_id }}
+      {{ payment_form.seats }}
+      <fieldset>
+        <legend>Choose demo payment method</legend>
+        {{ payment_form.payment_method }}
+        {{ payment_form.payment_method.errors }}
+      </fieldset>
+      <button class="btn btn-accent btn-lg w-100" type="submit">Pay ₹{{ total_price|floatformat:2 }} & confirm</button>
+      <small>Demo only: selecting a method confirms your booking without charging you.</small>
+    </form>
+  </div>
+</section>
+{% endblock %}

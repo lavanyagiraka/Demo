@@ -1,0 +1,36 @@
+{% extends 'movies/base.html' %}
+{% block title %}My bookings · ReelRush{% endblock %}
+{% block content %}
+<section class="container page-wrap">
+  <div class="page-heading">
+    <span class="eyebrow">YOUR MOVIE NIGHTS</span>
+    <h1>My bookings</h1>
+    <p>All your tickets, together in one place.</p>
+  </div>
+  {% if bookings %}
+    <div class="history-list">
+      {% for booking in bookings %}
+        <article class="history-card">
+          <div class="history-icon">✦</div>
+          <div class="history-main">
+            <div class="history-title"><h2>{{ booking.show.movie.title }}</h2><span class="booking-status">CONFIRMED</span></div>
+            <p>{{ booking.show.theatre.name }} · {{ booking.show.theatre.location }}</p>
+            <div class="history-meta">
+              <span>{{ booking.show.starts_at|date:'D, M j, Y · g:i A' }}</span>
+              <span>Seat{% if booking.booked_seats.count != 1 %}s{% endif %}: {% for seat in booking.booked_seats.all %}{{ seat.seat_number }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+              <span>Booking {{ booking.booking_reference|upper }}</span>
+            </div>
+          </div>
+          <strong class="history-price">₹{{ booking.total_price|floatformat:2 }}</strong>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span aria-hidden="true">🎟</span><h3>No bookings yet</h3>
+      <p>Pick a movie and we'll keep your tickets right here.</p>
+      <a class="btn btn-accent" href="{% url 'home' %}">Browse movies</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

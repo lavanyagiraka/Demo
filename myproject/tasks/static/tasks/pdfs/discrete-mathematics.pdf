@@ -1,0 +1,138 @@
+%PDF-1.4
+%StudyStack
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1005 >>
+stream
+0.75 0.36 0.49 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Discrete Mathematics) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Logic and statements) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (A proposition is a statement that is either true or false. Variables such as p and) Tj ET
+BT /F2 10 Tf 73 614 Td (q represent propositions.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (NOT p negates p. p AND q is true when both are true; p OR q when at least one is) Tj ET
+BT /F2 10 Tf 73 571 Td (true.) Tj ET
+BT /F1 10 Tf 56 546 Td (-) Tj ET
+BT /F2 10 Tf 73 546 Td (p implies q is false only when p is true and q is false. Its contrapositive is) Tj ET
+BT /F2 10 Tf 73 528 Td (equivalent.) Tj ET
+BT /F1 10 Tf 56 503 Td (-) Tj ET
+BT /F2 10 Tf 73 503 Td (A truth table checks a compound proposition for every assignment of truth values.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  1 of 4) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 907 >>
+stream
+0.75 0.36 0.49 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Discrete Mathematics) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Sets and relations) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (A set is a collection of distinct elements. x in A means x is a member of A.) Tj ET
+BT /F1 10 Tf 56 604 Td (-) Tj ET
+BT /F2 10 Tf 73 604 Td (Union contains elements in either set; intersection contains elements in both.) Tj ET
+BT /F1 10 Tf 56 576 Td (-) Tj ET
+BT /F2 10 Tf 73 576 Td (A function maps each input in its domain to exactly one output in its codomain.) Tj ET
+BT /F1 10 Tf 56 548 Td (-) Tj ET
+BT /F2 10 Tf 73 548 Td (An equivalence relation is reflexive, symmetric, and transitive; it partitions a) Tj ET
+BT /F2 10 Tf 73 530 Td (set into classes.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  2 of 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 919 >>
+stream
+0.75 0.36 0.49 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Discrete Mathematics) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Counting and probability) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Product rule: if one choice has m options and a second has n, there are m times n) Tj ET
+BT /F2 10 Tf 73 614 Td (combined choices.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (Ordered selections without repetition: P\(n,r\) = n! / \(n-r\)!.) Tj ET
+BT /F1 10 Tf 56 561 Td (-) Tj ET
+BT /F2 10 Tf 73 561 Td (Unordered selections: C\(n,r\) = n! / \(r! \(n-r\)!\).) Tj ET
+BT /F1 10 Tf 56 533 Td (-) Tj ET
+BT /F2 10 Tf 73 533 Td (For equally likely outcomes, probability is favorable outcomes divided by total) Tj ET
+BT /F2 10 Tf 73 515 Td (outcomes.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  3 of 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 969 >>
+stream
+0.75 0.36 0.49 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Discrete Mathematics) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Graphs and proofs) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (A graph has vertices and edges. A path is a sequence of connected vertices; a) Tj ET
+BT /F2 10 Tf 73 614 Td (cycle returns to its start.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (In a finite undirected graph, the sum of degrees is twice its number of edges.) Tj ET
+BT /F1 10 Tf 56 561 Td (-) Tj ET
+BT /F2 10 Tf 73 561 Td (A direct proof derives the conclusion from assumptions. A contradiction assumes) Tj ET
+BT /F2 10 Tf 73 543 Td (the opposite conclusion.) Tj ET
+BT /F1 10 Tf 56 518 Td (-) Tj ET
+BT /F2 10 Tf 73 518 Td (Induction proves a base case, then proves truth at n implies truth at n + 1.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  4 of 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+12 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000021 00000 n 
+0000000070 00000 n 
+0000000145 00000 n 
+0000000283 00000 n 
+0000001340 00000 n 
+0000001478 00000 n 
+0000002436 00000 n 
+0000002574 00000 n 
+0000003544 00000 n 
+0000003683 00000 n 
+0000004704 00000 n 
+0000004780 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+4851
+%%EOF

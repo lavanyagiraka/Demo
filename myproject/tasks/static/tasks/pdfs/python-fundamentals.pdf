@@ -1,0 +1,139 @@
+%PDF-1.4
+%StudyStack
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 979 >>
+stream
+0.75 0.54 0.15 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Python Fundamentals) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Python basics) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Python is a general-purpose language. Indentation defines code blocks; use) Tj ET
+BT /F2 10 Tf 73 614 Td (consistent four-space indentation.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (Names are case-sensitive. Use descriptive snake_case names for variables and) Tj ET
+BT /F2 10 Tf 73 571 Td (functions.) Tj ET
+BT /F1 10 Tf 56 546 Td (-) Tj ET
+BT /F2 10 Tf 73 546 Td (Use print\(value\) for output and input\(prompt\) for text input. Convert text) Tj ET
+BT /F2 10 Tf 73 528 Td (explicitly when you need a number.) Tj ET
+BT /F1 10 Tf 56 503 Td (-) Tj ET
+BT /F2 10 Tf 73 503 Td (Example: age = int\(input\("Age: "\)\)) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  1 of 4) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 992 >>
+stream
+0.75 0.54 0.15 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Python Fundamentals) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Values and collections) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Common types: int, float, str, and bool. Lists are ordered and mutable: items =) Tj ET
+BT /F2 10 Tf 73 614 Td (["a", "b"].) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (Tuples are ordered and immutable. Dictionaries map keys to values; sets contain) Tj ET
+BT /F2 10 Tf 73 571 Td (unique values.) Tj ET
+BT /F1 10 Tf 56 546 Td (-) Tj ET
+BT /F2 10 Tf 73 546 Td (Indexing starts at 0; len\(items\) gives a collection length. Use items[1:3] to) Tj ET
+BT /F2 10 Tf 73 528 Td (slice a list.) Tj ET
+BT /F1 10 Tf 56 503 Td (-) Tj ET
+BT /F2 10 Tf 73 503 Td (Strings are immutable. f"Hello, {name}" is a readable way to format text.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  2 of 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 890 >>
+stream
+0.75 0.54 0.15 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Python Fundamentals) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Control flow and functions) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Use if / elif / else for choices. for item in collection iterates directly over) Tj ET
+BT /F2 10 Tf 73 614 Td (items.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (range\(stop\) generates integers from 0 up to, but not including, stop.) Tj ET
+BT /F1 10 Tf 56 561 Td (-) Tj ET
+BT /F2 10 Tf 73 561 Td (Define reusable behavior with def greet\(name\): and return a result with return.) Tj ET
+BT /F1 10 Tf 56 533 Td (-) Tj ET
+BT /F2 10 Tf 73 533 Td (Comprehensions build collections: squares = [n * n for n in numbers].) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  3 of 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 914 >>
+stream
+0.75 0.54 0.15 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Python Fundamentals) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Modules and errors) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Import modules with import module or from module import name.) Tj ET
+BT /F1 10 Tf 56 604 Td (-) Tj ET
+BT /F2 10 Tf 73 604 Td (Handle expected failures with try / except a specific error. Use finally for) Tj ET
+BT /F2 10 Tf 73 586 Td (cleanup.) Tj ET
+BT /F1 10 Tf 56 561 Td (-) Tj ET
+BT /F2 10 Tf 73 561 Td (Use with open\(path, encoding="utf-8"\) as file: so a file closes reliably.) Tj ET
+BT /F1 10 Tf 56 533 Td (-) Tj ET
+BT /F2 10 Tf 73 533 Td (Test edge cases, keep functions focused, and avoid mutable list or dictionary) Tj ET
+BT /F2 10 Tf 73 515 Td (defaults.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  4 of 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+12 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000021 00000 n 
+0000000070 00000 n 
+0000000145 00000 n 
+0000000283 00000 n 
+0000001313 00000 n 
+0000001451 00000 n 
+0000002494 00000 n 
+0000002632 00000 n 
+0000003573 00000 n 
+0000003712 00000 n 
+0000004678 00000 n 
+0000004754 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+4825
+%%EOF

@@ -1,0 +1,142 @@
+%PDF-1.4
+%StudyStack
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 1004 >>
+stream
+0.48 0.31 0.72 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (AI & Machine Learning) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (AI and machine learning) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Artificial intelligence is a broad field concerned with systems performing) Tj ET
+BT /F2 10 Tf 73 614 Td (intelligent tasks.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (Machine learning is an AI approach in which a model learns patterns from examples) Tj ET
+BT /F2 10 Tf 73 571 Td (or experience.) Tj ET
+BT /F1 10 Tf 56 546 Td (-) Tj ET
+BT /F2 10 Tf 73 546 Td (Features describe inputs; labels provide target answers for supervised learning.) Tj ET
+BT /F1 10 Tf 56 518 Td (-) Tj ET
+BT /F2 10 Tf 73 518 Td (Start with a clear problem statement and a simple baseline before choosing a) Tj ET
+BT /F2 10 Tf 73 500 Td (complex model.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  1 of 4) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1028 >>
+stream
+0.48 0.31 0.72 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (AI & Machine Learning) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Learning approaches) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Supervised learning uses labeled examples. Classification predicts categories;) Tj ET
+BT /F2 10 Tf 73 614 Td (regression predicts numbers.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (Unsupervised learning explores unlabeled data. Clustering groups similar examples.) Tj ET
+BT /F1 10 Tf 56 561 Td (-) Tj ET
+BT /F2 10 Tf 73 561 Td (Reinforcement learning studies an agent taking actions and receiving rewards in an) Tj ET
+BT /F2 10 Tf 73 543 Td (environment.) Tj ET
+BT /F1 10 Tf 56 518 Td (-) Tj ET
+BT /F2 10 Tf 73 518 Td (Training data fits a model; validation data compares choices; a held-out test set) Tj ET
+BT /F2 10 Tf 73 500 Td (estimates performance.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  2 of 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1030 >>
+stream
+0.48 0.31 0.72 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (AI & Machine Learning) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Evaluation and generalization) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Generalization means performing well on data the model did not train on.) Tj ET
+BT /F1 10 Tf 56 604 Td (-) Tj ET
+BT /F2 10 Tf 73 604 Td (Overfitting fits training details that do not generalize. Representative data and) Tj ET
+BT /F2 10 Tf 73 586 Td (regularization can help.) Tj ET
+BT /F1 10 Tf 56 561 Td (-) Tj ET
+BT /F2 10 Tf 73 561 Td (For classification, accuracy is fraction correct; precision and recall describe) Tj ET
+BT /F2 10 Tf 73 543 Td (different error trade-offs.) Tj ET
+BT /F1 10 Tf 56 518 Td (-) Tj ET
+BT /F2 10 Tf 73 518 Td (For regression, mean absolute error measures average absolute prediction error in) Tj ET
+BT /F2 10 Tf 73 500 Td (target units.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  3 of 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 993 >>
+stream
+0.48 0.31 0.72 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (AI & Machine Learning) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Responsible practice) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Data quality, coverage, and consent affect whether a model is appropriate and) Tj ET
+BT /F2 10 Tf 73 614 Td (useful.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (Check performance across relevant groups; an overall score can hide uneven errors.) Tj ET
+BT /F1 10 Tf 56 561 Td (-) Tj ET
+BT /F2 10 Tf 73 561 Td (Document data sources, assumptions, intended use, limitations, and evaluation) Tj ET
+BT /F2 10 Tf 73 543 Td (results.) Tj ET
+BT /F1 10 Tf 56 518 Td (-) Tj ET
+BT /F2 10 Tf 73 518 Td (Predictions are estimates, not guarantees. Keep suitable human oversight for) Tj ET
+BT /F2 10 Tf 73 500 Td (high-impact decisions.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  4 of 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+12 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000021 00000 n 
+0000000070 00000 n 
+0000000145 00000 n 
+0000000283 00000 n 
+0000001339 00000 n 
+0000001477 00000 n 
+0000002557 00000 n 
+0000002695 00000 n 
+0000003777 00000 n 
+0000003916 00000 n 
+0000004961 00000 n 
+0000005037 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+5108
+%%EOF

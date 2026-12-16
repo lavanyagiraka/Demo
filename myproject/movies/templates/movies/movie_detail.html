@@ -1,0 +1,43 @@
+{% extends 'movies/base.html' %}
+{% block title %}{{ movie.title }} · ReelRush{% endblock %}
+{% block content %}
+<section class="container page-wrap">
+  <a class="back-link" href="{% url 'home' %}">← Back to movies</a>
+  <div class="detail-layout">
+    <div class="detail-poster">
+      {% if movie.poster_url %}
+        <img src="{{ movie.poster_url }}" alt="Poster for {{ movie.title }}">
+      {% else %}
+        <div class="poster-placeholder poster-detail-placeholder">
+          <span class="poster-kicker">REELRUSH ORIGINAL</span><span class="poster-symbol">✦</span>
+          <strong>{{ movie.title }}</strong><span class="poster-genre">{{ movie.genre }}</span>
+        </div>
+      {% endif %}
+    </div>
+    <div class="detail-copy">
+      <span class="eyebrow">NOW SHOWING</span>
+      <h1>{{ movie.title }}</h1>
+      <div class="detail-tags"><span>{{ movie.genre }}</span><span>{{ movie.language }}</span><span>{{ movie.duration_minutes }} min</span></div>
+      <p class="detail-description">{{ movie.description }}</p>
+      <p class="release-line">Release date <strong>{{ movie.release_date|date:'M j, Y' }}</strong></p>
+      <div class="shows-heading"><h2>Choose a show</h2><span>Pick a theatre and time</span></div>
+      {% if shows %}
+        <div class="show-list">
+          {% for show in shows %}
+            <article class="show-option">
+              <div><strong>{{ show.theatre.name }}</strong><span>{{ show.theatre.location }}</span><small>{{ show.starts_at|date:'D, M j' }}</small></div>
+              <div class="show-time">
+                <span>{{ show.starts_at|date:'g:i A' }}</span>
+                <span class="show-price">₹{{ show.ticket_price|floatformat:2 }}</span>
+              </div>
+              <a class="btn btn-accent" href="{% url 'book-show' show.pk %}">Select seats</a>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-inline">No upcoming shows are scheduled. Please check back soon.</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="{% static 'students/css/style.css' %}">
+</head>
+<body>
+    <main class="container narrow">
+        <a class="back-link" href="{% url 'student_list' %}">&larr; Back to students</a>
+
+        <section class="form-card">
+            <p class="eyebrow">Student details</p>
+            <h1>{{ page_title }}</h1>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-error">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <span class="field-error">{{ field.errors|striptags }}</span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <div class="form-actions">
+                    <a class="button" href="{% url 'student_list' %}">Cancel</a>
+                    <button class="button button-primary" type="submit">Save Student</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

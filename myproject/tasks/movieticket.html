@@ -1,0 +1,63 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+
+{% block title %}ReelRush · Find your next movie{% endblock %}
+
+{% block content %}
+<section class="hero-wrap">
+  <div class="container hero-content">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="live-dot"></span> YOUR NEXT NIGHT OUT STARTS HERE</span>
+      <h1>Big screen.<br><span>Better plans.</span></h1>
+      <p>Discover the stories everyone's talking about, then make the best seat yours.</p>
+      <a class="btn btn-accent btn-lg" href="#movies">Explore movies <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-glow"></div>
+      <div class="hero-ticket"><span>NOW SHOWING</span><strong>YOUR<br>NEXT<br>FAVORITE</strong><i>✦ &nbsp; ✦ &nbsp; ✦</i></div>
+    </div>
+  </div>
+</section>
+
+<section class="container movie-section" id="movies">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">PICK YOUR PICTURE</span>
+      <h2>{% if search_query %}Search results{% else %}Now showing{% endif %}</h2>
+    </div>
+    <span class="result-count">{{ movies|length }} movie{{ movies|length|pluralize }}</span>
+  </div>
+  {% if movies %}
+    <div class="movie-grid">
+      {% for movie in movies %}
+        <article class="movie-card">
+          <a class="poster-wrap" href="{% url 'movie-detail' movie.pk %}" aria-label="View {{ movie.title }}">
+            {% if movie.poster_url %}
+              <img src="{{ movie.poster_url }}" alt="Poster for {{ movie.title }}" loading="lazy">
+            {% else %}
+              <div class="poster-placeholder">
+                <span class="poster-kicker">REELRUSH ORIGINAL</span>
+                <span class="poster-symbol" aria-hidden="true">✦</span>
+                <strong>{{ movie.title }}</strong>
+                <span class="poster-genre">{{ movie.genre }}</span>
+              </div>
+            {% endif %}
+            <span class="poster-cta">View details <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="movie-card-info">
+            <a class="movie-title" href="{% url 'movie-detail' movie.pk %}">{{ movie.title }}</a>
+            <p>{{ movie.genre }} <span>·</span> {{ movie.language }}</p>
+            <span class="movie-duration">{{ movie.duration_minutes }} min</span>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span aria-hidden="true">✦</span>
+      <h3>{% if search_query %}No matches just yet{% else %}The screen is waiting{% endif %}</h3>
+      <p>{% if search_query %}Try a different title, genre, or language.{% else %}Movies will appear here once they are added from the admin panel.{% endif %}</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,140 @@
+%PDF-1.4
+%StudyStack
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 945 >>
+stream
+0.70 0.38 0.20 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (DBMS Essentials) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Database foundations) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (A DBMS provides tools to define, query, update, and protect organized data.) Tj ET
+BT /F1 10 Tf 56 604 Td (-) Tj ET
+BT /F2 10 Tf 73 604 Td (A relational database stores data in tables: rows represent records and columns) Tj ET
+BT /F2 10 Tf 73 586 Td (represent attributes.) Tj ET
+BT /F1 10 Tf 56 561 Td (-) Tj ET
+BT /F2 10 Tf 73 561 Td (A primary key uniquely identifies each row and should be stable and non-null.) Tj ET
+BT /F1 10 Tf 56 533 Td (-) Tj ET
+BT /F2 10 Tf 73 533 Td (A foreign key references a key in another table and helps enforce referential) Tj ET
+BT /F2 10 Tf 73 515 Td (integrity.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  1 of 4) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1004 >>
+stream
+0.70 0.38 0.20 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (DBMS Essentials) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Relational design) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Model requirements first. Entities become tables; attributes become columns;) Tj ET
+BT /F2 10 Tf 73 614 Td (relationships use keys.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (One-to-many relationships usually store the referenced key on the many side.) Tj ET
+BT /F1 10 Tf 56 561 Td (-) Tj ET
+BT /F2 10 Tf 73 561 Td (A many-to-many relationship commonly uses a junction table with foreign keys to) Tj ET
+BT /F2 10 Tf 73 543 Td (both tables.) Tj ET
+BT /F1 10 Tf 56 518 Td (-) Tj ET
+BT /F2 10 Tf 73 518 Td (Normalization reduces duplication and update anomalies. First normal form uses) Tj ET
+BT /F2 10 Tf 73 500 Td (single-valued attributes.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  2 of 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 977 >>
+stream
+0.70 0.38 0.20 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (DBMS Essentials) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (SQL essentials) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (SELECT columns FROM table retrieves data. WHERE filters rows; ORDER BY sorts) Tj ET
+BT /F2 10 Tf 73 614 Td (results.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (JOIN combines related rows. INNER JOIN keeps matches; LEFT JOIN keeps every) Tj ET
+BT /F2 10 Tf 73 571 Td (left-side row.) Tj ET
+BT /F1 10 Tf 56 546 Td (-) Tj ET
+BT /F2 10 Tf 73 546 Td (GROUP BY forms groups for aggregates such as COUNT, SUM, AVG, MIN, and MAX.) Tj ET
+BT /F1 10 Tf 56 518 Td (-) Tj ET
+BT /F2 10 Tf 73 518 Td (INSERT adds rows, UPDATE changes matching rows, DELETE removes matching rows. Use) Tj ET
+BT /F2 10 Tf 73 500 Td (a careful WHERE.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  3 of 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 926 >>
+stream
+0.70 0.38 0.20 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (DBMS Essentials) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Transactions and reliability) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Transactions group operations that should succeed or fail together. COMMIT saves;) Tj ET
+BT /F2 10 Tf 73 614 Td (ROLLBACK cancels.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (ACID: Atomicity, Consistency, Isolation, and Durability.) Tj ET
+BT /F1 10 Tf 56 561 Td (-) Tj ET
+BT /F2 10 Tf 73 561 Td (Indexes can speed up lookups but take space and add work to writes.) Tj ET
+BT /F1 10 Tf 56 533 Td (-) Tj ET
+BT /F2 10 Tf 73 533 Td (Use parameterized queries, least-privilege accounts, backups, and tested restore) Tj ET
+BT /F2 10 Tf 73 515 Td (procedures.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  4 of 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+12 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000021 00000 n 
+0000000070 00000 n 
+0000000145 00000 n 
+0000000283 00000 n 
+0000001279 00000 n 
+0000001417 00000 n 
+0000002473 00000 n 
+0000002611 00000 n 
+0000003639 00000 n 
+0000003778 00000 n 
+0000004756 00000 n 
+0000004832 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+4903
+%%EOF

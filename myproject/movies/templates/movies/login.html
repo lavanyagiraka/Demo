@@ -1,0 +1,19 @@
+{% extends 'movies/base.html' %}
+{% block title %}Sign in · ReelRush{% endblock %}
+{% block content %}
+<section class="container auth-wrap">
+  <div class="auth-card">
+    <span class="eyebrow">WELCOME BACK</span><h1>Sign in</h1><p>Your next movie night is waiting.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}
+        <div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>
+      {% endfor %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button class="btn btn-accent btn-lg w-100" type="submit">Sign in</button>
+    </form>
+    <div class="auth-switch">New to ReelRush? <a href="{% url 'signup' %}">Create an account</a></div>
+  </div>
+</section>
+{% endblock %}

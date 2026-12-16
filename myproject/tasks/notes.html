@@ -1,0 +1,571 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111827">
+    <title>StudyStack — Your notes, in one place</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --page: #111827;
+            --panel: #182232;
+            --panel-soft: #1d293b;
+            --line: rgba(209, 220, 239, .11);
+            --text: #f2f5fb;
+            --muted: #9aa8bc;
+            --mint: #78e2bd;
+            --blue: #8db5ff;
+            --orange: #ffb56b;
+            --purple: #c5a5ff;
+            --pink: #ff9fbb;
+            --yellow: #f4d67a;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-width: 320px;
+            background:
+                radial-gradient(ellipse at 75% -18%, rgba(84, 125, 214, .18), transparent 38rem),
+                var(--page);
+            color: var(--text);
+        }
+
+        button, input, select { font: inherit; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        a { color: inherit; text-decoration: none; }
+        button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 3px solid rgba(120, 226, 189, .75);
+            outline-offset: 3px;
+        }
+
+        .app { display: flex; min-height: 100vh; }
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            z-index: 3;
+            display: flex;
+            width: 238px;
+            flex-direction: column;
+            padding: 27px 18px 20px;
+            background: rgba(16, 24, 37, .88);
+            border-right: 1px solid var(--line);
+            backdrop-filter: blur(18px);
+        }
+
+        .brand { display: flex; align-items: center; gap: 11px; padding: 0 8px; }
+        .brand-mark {
+            display: grid;
+            width: 37px;
+            height: 37px;
+            place-items: center;
+            border-radius: 12px;
+            background: var(--mint);
+            color: #10251f;
+            font-size: 19px;
+            font-weight: 900;
+        }
+        .brand-name { font-size: 17px; font-weight: 760; letter-spacing: -.5px; }
+        .brand-name span { color: var(--mint); }
+        .side-label {
+            margin: 38px 10px 12px;
+            color: #718198;
+            font-size: 10px;
+            font-weight: 750;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 3px 0;
+            padding: 11px 12px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: 13px;
+            transition: background .2s, color .2s;
+        }
+        .nav-link:hover, .nav-link.active {
+            background: rgba(120, 226, 189, .1);
+            border-color: rgba(120, 226, 189, .13);
+            color: var(--mint);
+        }
+        .nav-icon { width: 19px; text-align: center; font-size: 16px; }
+        .sidebar-spacer { flex: 1; }
+        .sidebar-note {
+            padding: 15px;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            background: linear-gradient(145deg, rgba(120, 226, 189, .1), rgba(120, 226, 189, .025));
+        }
+        .sidebar-note strong { display: block; margin-bottom: 6px; font-size: 12px; }
+        .sidebar-note p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+        main { width: min(1190px, calc(100% - 238px)); margin-left: 238px; padding: 25px 42px 54px; }
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .breadcrumb { color: var(--muted); font-size: 12px; }
+        .breadcrumb strong { color: var(--text); font-weight: 600; }
+        .topbar-right { display: flex; align-items: center; gap: 11px; }
+        .today { color: var(--muted); font-size: 11px; }
+        .avatar {
+            display: grid;
+            width: 34px;
+            height: 34px;
+            place-items: center;
+            border: 1px solid rgba(141, 181, 255, .3);
+            border-radius: 50%;
+            background: rgba(141, 181, 255, .13);
+            color: var(--blue);
+            font-size: 11px;
+            font-weight: 750;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            min-height: 210px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 26px;
+            margin-top: 30px;
+            padding: 29px 34px;
+            border: 1px solid rgba(141, 181, 255, .19);
+            border-radius: 19px;
+            background: linear-gradient(112deg, #1d3042 0%, #202c44 55%, #302742 100%);
+        }
+        .hero::after {
+            position: absolute;
+            top: -125px;
+            right: 90px;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255,255,255,.07);
+            border-radius: 50%;
+            box-shadow: 0 0 0 30px rgba(255,255,255,.025), 0 0 0 60px rgba(255,255,255,.02);
+            content: "";
+            pointer-events: none;
+        }
+        .hero-copy { position: relative; z-index: 1; max-width: 570px; }
+        .eyebrow { color: var(--mint); font-size: 10px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
+        h1 { margin: 12px 0 9px; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: -1.3px; line-height: 1.15; }
+        .hero-copy p { margin: 0; color: #b7c3d5; font-size: 13px; line-height: 1.65; }
+        .hero-art {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            width: 112px;
+            height: 112px;
+            flex: 0 0 112px;
+            place-items: center;
+            border: 1px solid rgba(255,255,255,.16);
+            border-radius: 28px;
+            background: rgba(255,255,255,.08);
+            font-size: 47px;
+            transform: rotate(5deg);
+        }
+
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; margin: 18px 0 31px; }
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-height: 72px;
+            padding: 14px 16px;
+            border: 1px solid var(--line);
+            border-radius: 13px;
+            background: rgba(24, 34, 50, .72);
+        }
+        .stat-icon { display: grid; width: 36px; height: 36px; flex: 0 0 36px; place-items: center; border-radius: 11px; background: rgba(120, 226, 189, .11); color: var(--mint); font-size: 16px; }
+        .stat:nth-child(2) .stat-icon { background: rgba(244, 214, 122, .11); color: var(--yellow); }
+        .stat:nth-child(3) .stat-icon { background: rgba(197, 165, 255, .11); color: var(--purple); }
+        .stat-value { display: block; font-size: 17px; font-weight: 750; }
+        .stat-label { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; }
+
+        .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
+        .section-heading h2 { margin: 0; font-size: 19px; letter-spacing: -.5px; }
+        .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+        .filter-count { color: var(--muted); font-size: 11px; white-space: nowrap; }
+        .toolbar { display: flex; gap: 9px; margin-bottom: 17px; }
+        .search-wrap { position: relative; flex: 1; }
+        .search-icon { position: absolute; top: 50%; left: 13px; color: #8695ab; font-size: 14px; transform: translateY(-50%); }
+        .search-input, .subject-select {
+            width: 100%;
+            height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #182232;
+            color: var(--text);
+            font-size: 11px;
+        }
+        .search-input { padding: 0 13px 0 37px; }
+        .search-input::placeholder { color: #7f8ba0; }
+        .subject-select { width: 176px; padding: 0 11px; }
+        .saved-filter {
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--panel);
+            color: #c7d1df;
+            font-size: 11px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .saved-filter[aria-pressed="true"] { border-color: rgba(255, 181, 107, .45); color: var(--orange); }
+
+        .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+        .subject-card {
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: linear-gradient(155deg, rgba(29, 41, 59, .93), rgba(23, 33, 48, .93));
+            transition: border-color .2s, transform .2s, box-shadow .2s;
+        }
+        .subject-card:hover { border-color: rgba(141, 181, 255, .35); box-shadow: 0 12px 30px rgba(0,0,0,.14); transform: translateY(-2px); }
+        .card-top { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+        .subject-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px; background: var(--tint); color: var(--accent); font-size: 19px; }
+        .bookmark {
+            display: grid;
+            width: 31px;
+            height: 31px;
+            place-items: center;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            background: transparent;
+            color: #8391a7;
+            font-size: 17px;
+            cursor: pointer;
+        }
+        .bookmark:hover, .bookmark[aria-pressed="true"] { border-color: rgba(255, 181, 107, .2); background: rgba(255, 181, 107, .09); color: var(--orange); }
+        .subject-card h3 { margin: 13px 0 5px; font-size: 14px; letter-spacing: -.2px; }
+        .subject-card .description { min-height: 32px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.55; }
+        .topic-list { display: flex; min-height: 31px; flex-wrap: wrap; gap: 5px; margin: 12px 0 14px; }
+        .topic { padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; color: #abb8ca; font-size: 9px; }
+        .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 11px; border-top: 1px solid var(--line); }
+        .pdf-label { color: var(--muted); font-size: 9px; white-space: nowrap; }
+        .card-actions { display: flex; gap: 6px; }
+        .card-button {
+            min-height: 30px;
+            padding: 0 9px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(255,255,255,.025);
+            color: #ccd5e2;
+            font-size: 9px;
+            font-weight: 650;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .card-button:hover { border-color: rgba(120, 226, 189, .36); color: var(--mint); }
+        .card-button.primary { border-color: transparent; background: var(--mint); color: #10251f; }
+        .card-button.primary:hover { background: #9aefd2; color: #10251f; }
+        .empty-state { display: none; padding: 35px 20px; border: 1px dashed var(--line); border-radius: 13px; color: var(--muted); text-align: center; font-size: 12px; }
+
+        .focus-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-top: 24px;
+            padding: 17px 19px;
+            border: 1px solid rgba(197, 165, 255, .17);
+            border-radius: 13px;
+            background: linear-gradient(100deg, rgba(197, 165, 255, .09), rgba(141, 181, 255, .045));
+        }
+        .focus-copy { display: flex; align-items: center; gap: 12px; }
+        .focus-icon { display: grid; width: 37px; height: 37px; flex: 0 0 37px; place-items: center; border-radius: 11px; background: rgba(197, 165, 255, .14); color: var(--purple); }
+        .focus-copy strong { display: block; font-size: 11px; }
+        .focus-copy p { margin: 4px 0 0; color: var(--muted); font-size: 9px; }
+        .timer-controls { display: flex; align-items: center; gap: 9px; }
+        .timer { min-width: 44px; color: #e4d8ff; font-size: 16px; font-variant-numeric: tabular-nums; font-weight: 750; }
+        .timer-button { min-height: 32px; padding: 0 11px; border: 1px solid rgba(197, 165, 255, .24); border-radius: 8px; background: rgba(197, 165, 255, .1); color: #dfd0ff; font-size: 10px; cursor: pointer; }
+        .timer-button:hover { background: rgba(197, 165, 255, .18); }
+        footer { margin-top: 27px; color: #728198; font-size: 9px; text-align: center; }
+
+        @media (max-width: 1000px) {
+            .sidebar { width: 205px; }
+            main { width: calc(100% - 205px); margin-left: 205px; padding-right: 25px; padding-left: 25px; }
+            .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 680px) {
+            .sidebar { position: static; width: 100%; height: auto; flex-direction: row; align-items: center; justify-content: space-between; padding: 13px 17px; border-right: 0; border-bottom: 1px solid var(--line); }
+            .side-label, .sidebar-spacer, .sidebar-note, .nav-link:not(.active) { display: none; }
+            .sidebar nav { display: flex; }
+            .nav-link { margin: 0; padding: 8px 10px; }
+            .app { display: block; }
+            main { width: 100%; margin: 0; padding: 18px 17px 35px; }
+            .hero { min-height: 190px; margin-top: 22px; padding: 23px; }
+            .hero-art { width: 75px; height: 75px; flex-basis: 75px; border-radius: 20px; font-size: 34px; }
+            .stats { gap: 8px; margin-bottom: 25px; }
+            .stat { align-items: start; gap: 8px; padding: 10px 8px; }
+            .stat-icon { width: 29px; height: 29px; flex-basis: 29px; border-radius: 9px; font-size: 13px; }
+            .stat-value { font-size: 14px; }
+            .stat-label { font-size: 8px; line-height: 1.35; }
+            .toolbar { flex-wrap: wrap; }
+            .search-wrap { flex-basis: 100%; }
+            .subject-select { flex: 1; }
+            .saved-filter { min-height: 42px; }
+        }
+        @media (max-width: 460px) {
+            .cards { grid-template-columns: 1fr; }
+            .hero-art { display: none; }
+            .hero { min-height: 0; }
+            .today { display: none; }
+            .focus-panel { align-items: flex-start; flex-direction: column; }
+            .timer-controls { width: 100%; justify-content: flex-end; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="#top" aria-label="StudyStack home">
+                <span class="brand-mark">S</span>
+                <span class="brand-name">study<span>stack</span></span>
+            </a>
+            <span class="side-label">Workspace</span>
+            <nav>
+                <a class="nav-link active" href="#subjects"><span class="nav-icon">▦</span>My subjects</a>
+                <a class="nav-link" href="#focus"><span class="nav-icon">◷</span>Focus timer</a>
+            </nav>
+            <div class="sidebar-spacer"></div>
+            <div class="sidebar-note">
+                <strong>A little progress adds up ✨</strong>
+                <p>Pick one topic, give it your focus, and keep moving forward.</p>
+            </div>
+        </aside>
+
+        <main id="top">
+            <div class="topbar">
+                <div class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>My notes</strong></div>
+                <div class="topbar-right"><span class="today" id="today-label"></span><span class="avatar" aria-label="Student">S</span></div>
+            </div>
+
+            <section class="hero" aria-labelledby="page-title">
+                <div class="hero-copy">
+                    <span class="eyebrow">Your study space</span>
+                    <h1 id="page-title">Learn at your own pace.</h1>
+                    <p>All your core subject notes, together in one calm little corner. Choose a subject and make today count.</p>
+                </div>
+                <div class="hero-art" aria-hidden="true">📚</div>
+            </section>
+
+            <section class="stats" aria-label="Study progress">
+                <div class="stat"><span class="stat-icon" aria-hidden="true">▤</span><div><span class="stat-value">06</span><span class="stat-label">Subjects to explore</span></div></div>
+                <div class="stat"><span class="stat-icon" aria-hidden="true">✓</span><div><span class="stat-value" id="completed-count">0 / 6</span><span class="stat-label">Notes marked complete</span></div></div>
+                <div class="stat"><span class="stat-icon" aria-hidden="true">♡</span><div><span class="stat-value" id="saved-count">0</span><span class="stat-label">Saved for later</span></div></div>
+            </section>
+
+            <section id="subjects" aria-labelledby="subjects-title">
+                <div class="section-heading">
+                    <div><h2 id="subjects-title">Your subjects</h2><p>Choose a set of notes to preview or download.</p></div>
+                    <span class="filter-count" id="filter-count" aria-live="polite">6 subjects</span>
+                </div>
+                <div class="toolbar">
+                    <label class="search-wrap">
+                        <span class="search-icon" aria-hidden="true">⌕</span>
+                        <input class="search-input" id="search-input" type="search" placeholder="Search subjects or topics..." aria-label="Search subjects or topics">
+                    </label>
+                    <label>
+                        <span class="sr-only" hidden>Filter by subject</span>
+                        <select class="subject-select" id="subject-select" aria-label="Filter by subject">
+                            <option value="all">All subjects</option>
+                            <option value="c">Introduction to C</option>
+                            <option value="python">Python</option>
+                            <option value="cn">Computer Networks</option>
+                            <option value="dbms">DBMS</option>
+                            <option value="aiml">AI &amp; Machine Learning</option>
+                            <option value="maths">Discrete Mathematics</option>
+                        </select>
+                    </label>
+                    <button class="saved-filter" id="saved-filter" type="button" aria-pressed="false">☆ Saved only</button>
+                </div>
+
+                <div class="cards" id="subject-cards">
+                    <article class="subject-card" data-subject="c" data-search="introduction to c programming variables data types operators control flow functions arrays pointers strings">
+                        <div class="card-top"><span class="subject-icon" style="--accent:#8db5ff;--tint:rgba(141,181,255,.12)" aria-hidden="true">⌘</span><button class="bookmark" type="button" aria-label="Save Introduction to C" aria-pressed="false" data-key="c">☆</button></div>
+                        <h3>Introduction to C</h3><p class="description">Build a strong foundation in structured programming.</p>
+                        <div class="topic-list"><span class="topic">Basics &amp; types</span><span class="topic">Functions</span><span class="topic">Arrays &amp; pointers</span></div>
+                        <div class="card-footer"><span class="pdf-label">PDF · 4 pages</span><div class="card-actions"><button class="card-button complete-button" type="button" data-key="c" aria-pressed="false">Mark done</button><a class="card-button primary" href="{% static 'tasks/pdfs/introduction-to-c.pdf' %}" target="_blank" rel="noopener">Open notes ↗</a></div></div>
+                    </article>
+                    <article class="subject-card" data-subject="python" data-search="python programming syntax variables data types collections loops functions modules exceptions">
+                        <div class="card-top"><span class="subject-icon" style="--accent:#f4d67a;--tint:rgba(244,214,122,.12)" aria-hidden="true">🐍</span><button class="bookmark" type="button" aria-label="Save Python" aria-pressed="false" data-key="python">☆</button></div>
+                        <h3>Python</h3><p class="description">From clean syntax to useful everyday programming patterns.</p>
+                        <div class="topic-list"><span class="topic">Data types</span><span class="topic">Collections</span><span class="topic">Functions</span></div>
+                        <div class="card-footer"><span class="pdf-label">PDF · 4 pages</span><div class="card-actions"><button class="card-button complete-button" type="button" data-key="python" aria-pressed="false">Mark done</button><a class="card-button primary" href="{% static 'tasks/pdfs/python-fundamentals.pdf' %}" target="_blank" rel="noopener">Open notes ↗</a></div></div>
+                    </article>
+                    <article class="subject-card" data-subject="cn" data-search="computer networks cn osi tcp ip layers protocols ethernet routing dns http">
+                        <div class="card-top"><span class="subject-icon" style="--accent:#78e2bd;--tint:rgba(120,226,189,.12)" aria-hidden="true">⌘</span><button class="bookmark" type="button" aria-label="Save Computer Networks" aria-pressed="false" data-key="cn">☆</button></div>
+                        <h3>Computer Networks</h3><p class="description">Understand how devices communicate across connected systems.</p>
+                        <div class="topic-list"><span class="topic">OSI model</span><span class="topic">TCP/IP</span><span class="topic">Protocols</span></div>
+                        <div class="card-footer"><span class="pdf-label">PDF · 4 pages</span><div class="card-actions"><button class="card-button complete-button" type="button" data-key="cn" aria-pressed="false">Mark done</button><a class="card-button primary" href="{% static 'tasks/pdfs/computer-networks.pdf' %}" target="_blank" rel="noopener">Open notes ↗</a></div></div>
+                    </article>
+                    <article class="subject-card" data-subject="dbms" data-search="database management systems dbms relational model sql keys normalization transactions acid">
+                        <div class="card-top"><span class="subject-icon" style="--accent:#ffb56b;--tint:rgba(255,181,107,.12)" aria-hidden="true">▤</span><button class="bookmark" type="button" aria-label="Save DBMS" aria-pressed="false" data-key="dbms">☆</button></div>
+                        <h3>Database Management Systems</h3><p class="description">Organize, query, and protect data with confidence.</p>
+                        <div class="topic-list"><span class="topic">Relational model</span><span class="topic">SQL</span><span class="topic">Normalization</span></div>
+                        <div class="card-footer"><span class="pdf-label">PDF · 4 pages</span><div class="card-actions"><button class="card-button complete-button" type="button" data-key="dbms" aria-pressed="false">Mark done</button><a class="card-button primary" href="{% static 'tasks/pdfs/dbms-essentials.pdf' %}" target="_blank" rel="noopener">Open notes ↗</a></div></div>
+                    </article>
+                    <article class="subject-card" data-subject="aiml" data-search="artificial intelligence machine learning aiml data models supervised unsupervised evaluation">
+                        <div class="card-top"><span class="subject-icon" style="--accent:#c5a5ff;--tint:rgba(197,165,255,.12)" aria-hidden="true">✳</span><button class="bookmark" type="button" aria-label="Save AI and Machine Learning" aria-pressed="false" data-key="aiml">☆</button></div>
+                        <h3>AI &amp; Machine Learning</h3><p class="description">Explore how models learn patterns and support decisions.</p>
+                        <div class="topic-list"><span class="topic">AI foundations</span><span class="topic">Learning types</span><span class="topic">Evaluation</span></div>
+                        <div class="card-footer"><span class="pdf-label">PDF · 4 pages</span><div class="card-actions"><button class="card-button complete-button" type="button" data-key="aiml" aria-pressed="false">Mark done</button><a class="card-button primary" href="{% static 'tasks/pdfs/ai-machine-learning.pdf' %}" target="_blank" rel="noopener">Open notes ↗</a></div></div>
+                    </article>
+                    <article class="subject-card" data-subject="maths" data-search="discrete mathematics logic sets relations functions counting graphs">
+                        <div class="card-top"><span class="subject-icon" style="--accent:#ff9fbb;--tint:rgba(255,159,187,.12)" aria-hidden="true">∑</span><button class="bookmark" type="button" aria-label="Save Discrete Mathematics" aria-pressed="false" data-key="maths">☆</button></div>
+                        <h3>Discrete Mathematics</h3><p class="description">Practice the logic and structures behind computing.</p>
+                        <div class="topic-list"><span class="topic">Logic &amp; sets</span><span class="topic">Relations</span><span class="topic">Counting</span></div>
+                        <div class="card-footer"><span class="pdf-label">PDF · 4 pages</span><div class="card-actions"><button class="card-button complete-button" type="button" data-key="maths" aria-pressed="false">Mark done</button><a class="card-button primary" href="{% static 'tasks/pdfs/discrete-mathematics.pdf' %}" target="_blank" rel="noopener">Open notes ↗</a></div></div>
+                    </article>
+                </div>
+                <div class="empty-state" id="empty-state">No subjects match that search. Try another topic or clear your filters.</div>
+            </section>
+
+            <section class="focus-panel" id="focus" aria-label="Focus timer">
+                <div class="focus-copy"><span class="focus-icon" aria-hidden="true">◷</span><div><strong>Time for a focus sprint?</strong><p id="timer-message">One small session is a great place to start.</p></div></div>
+                <div class="timer-controls"><span class="timer" id="timer-display" aria-live="polite">25:00</span><button class="timer-button" id="timer-toggle" type="button">Start focus</button><button class="timer-button" id="timer-reset" type="button">Reset</button></div>
+            </section>
+            <footer>Your progress is saved on this device. Take breaks, stay curious, and keep learning.</footer>
+        </main>
+    </div>
+
+    <script>
+        (() => {
+            const cards = [...document.querySelectorAll(".subject-card")];
+            const searchInput = document.getElementById("search-input");
+            const subjectSelect = document.getElementById("subject-select");
+            const savedFilter = document.getElementById("saved-filter");
+            const emptyState = document.getElementById("empty-state");
+            const filterCount = document.getElementById("filter-count");
+            const completedCount = document.getElementById("completed-count");
+            const savedCount = document.getElementById("saved-count");
+            const storageKey = "studystack-progress-v1";
+            let saved = new Set();
+            let completed = new Set();
+
+            try {
+                const progress = JSON.parse(localStorage.getItem(storageKey) || "{}");
+                saved = new Set(Array.isArray(progress.saved) ? progress.saved : []);
+                completed = new Set(Array.isArray(progress.completed) ? progress.completed : []);
+            } catch {
+                localStorage.removeItem(storageKey);
+            }
+
+            const persist = () => localStorage.setItem(storageKey, JSON.stringify({
+                saved: [...saved],
+                completed: [...completed]
+            }));
+
+            const updateProgress = () => {
+                savedCount.textContent = saved.size;
+                completedCount.textContent = `${completed.size} / ${cards.length}`;
+                cards.forEach((card) => {
+                    const key = card.dataset.subject;
+                    const bookmark = card.querySelector(".bookmark");
+                    const doneButton = card.querySelector(".complete-button");
+                    bookmark.setAttribute("aria-pressed", saved.has(key));
+                    bookmark.textContent = saved.has(key) ? "★" : "☆";
+                    doneButton.setAttribute("aria-pressed", completed.has(key));
+                    doneButton.textContent = completed.has(key) ? "✓ Done" : "Mark done";
+                });
+            };
+
+            const filterCards = () => {
+                const query = searchInput.value.trim().toLowerCase();
+                const subject = subjectSelect.value;
+                const onlySaved = savedFilter.getAttribute("aria-pressed") === "true";
+                let visible = 0;
+                cards.forEach((card) => {
+                    const matches = (subject === "all" || card.dataset.subject === subject)
+                        && card.dataset.search.includes(query)
+                        && (!onlySaved || saved.has(card.dataset.subject));
+                    card.hidden = !matches;
+                    if (matches) visible += 1;
+                });
+                filterCount.textContent = `${visible} ${visible === 1 ? "subject" : "subjects"}`;
+                emptyState.style.display = visible ? "none" : "block";
+            };
+
+            cards.forEach((card) => {
+                card.querySelector(".bookmark").addEventListener("click", () => {
+                    const key = card.dataset.subject;
+                    saved.has(key) ? saved.delete(key) : saved.add(key);
+                    persist();
+                    updateProgress();
+                    filterCards();
+                });
+                card.querySelector(".complete-button").addEventListener("click", () => {
+                    const key = card.dataset.subject;
+                    completed.has(key) ? completed.delete(key) : completed.add(key);
+                    persist();
+                    updateProgress();
+                });
+            });
+            searchInput.addEventListener("input", filterCards);
+            subjectSelect.addEventListener("change", filterCards);
+            savedFilter.addEventListener("click", () => {
+                const active = savedFilter.getAttribute("aria-pressed") !== "true";
+                savedFilter.setAttribute("aria-pressed", active);
+                savedFilter.textContent = active ? "★ Saved only" : "☆ Saved only";
+                filterCards();
+            });
+
+            document.getElementById("today-label").textContent = new Intl.DateTimeFormat(undefined, {
+                weekday: "short", month: "short", day: "numeric"
+            }).format(new Date());
+            updateProgress();
+
+            const timerDisplay = document.getElementById("timer-display");
+            const timerToggle = document.getElementById("timer-toggle");
+            const timerReset = document.getElementById("timer-reset");
+            const timerMessage = document.getElementById("timer-message");
+            let remaining = 25 * 60;
+            let interval = null;
+            let isBreak = false;
+            const renderTimer = () => {
+                timerDisplay.textContent = `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(remaining % 60).padStart(2, "0")}`;
+            };
+            const stopTimer = () => {
+                window.clearInterval(interval);
+                interval = null;
+                timerToggle.textContent = "Start focus";
+            };
+            timerToggle.addEventListener("click", () => {
+                if (interval) {
+                    stopTimer();
+                    timerMessage.textContent = "Paused. Pick it back up whenever you're ready.";
+                    return;
+                }
+                timerToggle.textContent = "Pause";
+                timerMessage.textContent = isBreak ? "A short break helps you recharge." : "One thing at a time. You've got this.";
+                interval = window.setInterval(() => {
+                    remaining -= 1;
+                    renderTimer();
+                    if (remaining <= 0) {
+                        stopTimer();
+                        isBreak = !isBreak;
+                        remaining = (isBreak ? 5 : 25) * 60;
+                        renderTimer();
+                        timerMessage.textContent = isBreak ? "Focus session complete! Take a 5-minute break." : "Break complete. Ready for another focus sprint?";
+                    }
+                }, 1000);
+            });
+            timerReset.addEventListener("click", () => {
+                stopTimer();
+                isBreak = false;
+                remaining = 25 * 60;
+                renderTimer();
+                timerMessage.textContent = "One small session is a great place to start.";
+            });
+        })();
+    </script>
+</body>
+</html>

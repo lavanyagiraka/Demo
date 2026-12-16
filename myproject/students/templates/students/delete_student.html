@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Delete Student</title>
+    <link rel="stylesheet" href="{% static 'students/css/style.css' %}">
+</head>
+<body>
+    <main class="container narrow">
+        <section class="form-card delete-card">
+            <p class="eyebrow">Confirm deletion</p>
+            <h1>Delete {{ student.name }}?</h1>
+            <p>This action cannot be undone.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <a class="button" href="{% url 'student_list' %}">Cancel</a>
+                    <button class="button button-danger" type="submit">Delete Student</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

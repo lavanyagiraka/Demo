@@ -1,0 +1,17 @@
+{% extends 'movies/base.html' %}
+{% block title %}Create account · ReelRush{% endblock %}
+{% block content %}
+<section class="container auth-wrap">
+  <div class="auth-card">
+    <span class="eyebrow">JOIN THE MOVIEGOERS</span><h1>Create account</h1><p>Save your seats for the stories you love.</p>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}{% if field.help_text %}<small class="help-text">{{ field.help_text|safe }}</small>{% endif %}</div>
+      {% endfor %}
+      <button class="btn btn-accent btn-lg w-100" type="submit">Create account</button>
+    </form>
+    <div class="auth-switch">Already have an account? <a href="{% url 'login' %}">Sign in</a></div>
+  </div>
+</section>
+{% endblock %}

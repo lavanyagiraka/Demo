@@ -1,0 +1,57 @@
+{% extends 'movies/base.html' %}
+{% load static %}
+{% block title %}Select seats · {{ show.movie.title }}{% endblock %}
+{% block content %}
+<section class="container page-wrap">
+  <a class="back-link" href="{% url 'movie-detail' show.movie_id %}">← Back to showtimes</a>
+  <div class="booking-layout">
+    <div class="booking-main">
+      <div class="page-heading">
+        <span class="eyebrow">YOUR NIGHT, YOUR SEATS</span>
+        <h1>Pick your seats</h1>
+        <p>{{ show.movie.title }} <span>·</span> {{ show.theatre.name }} <span>·</span> {{ show.starts_at|date:'D, M j · g:i A' }}</p>
+      </div>
+      <form method="post" id="seat-form" data-ticket-price="{{ show.ticket_price }}">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="seat-count-control">
+          <label for="{{ form.ticket_count.id_for_label }}">{{ form.ticket_count.label }}</label>
+          {{ form.ticket_count }}
+          {{ form.ticket_count.errors }}
+        </div>
+        <div class="screen-label"><span></span> ALL EYES THIS WAY <span></span></div>
+        <div class="seat-map" style="--seat-columns: {{ show.seats_per_row }};" role="group" aria-label="Available seats">
+          {% for seat in seats %}
+            <label class="seat-item {% if seat.reserved %}is-reserved{% endif %}">
+              <input type="checkbox" name="seats" value="{{ seat.number }}" {% if seat.reserved %}disabled{% endif %} {% if seat.number in form.seats.value %}checked{% endif %}>
+              <span>{{ seat.number }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        {{ form.seats.errors }}
+        <div class="seat-legend">
+          <span><i class="legend-seat"></i> Available</span>
+          <span><i class="legend-seat selected"></i> Selected</span>
+          <span><i class="legend-seat reserved"></i> Booked</span>
+        </div>
+        <div class="seat-checkout">
+          <div><span>Tickets</span><strong id="ticket-summary">0 selected</strong></div>
+          <div><span>Total</span><strong id="total-summary">₹0.00</strong></div>
+          <button class="btn btn-accent btn-lg" type="submit">Continue to payment <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </div>
+    <aside class="booking-aside">
+      <span class="eyebrow">SHOW DETAILS</span>
+      <h2>{{ show.movie.title }}</h2>
+      <dl>
+        <div><dt>Theatre</dt><dd>{{ show.theatre.name }}, {{ show.theatre.location }}</dd></div>
+        <div><dt>Date</dt><dd>{{ show.starts_at|date:'l, M j, Y' }}</dd></div>
+        <div><dt>Showtime</dt><dd>{{ show.starts_at|date:'g:i A' }}</dd></div>
+        <div><dt>Ticket price</dt><dd>₹{{ show.ticket_price|floatformat:2 }} / seat</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'movies/js/booking.js' %}"></script>{% endblock %}

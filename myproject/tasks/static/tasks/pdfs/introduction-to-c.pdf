@@ -1,0 +1,143 @@
+%PDF-1.4
+%StudyStack
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 991 >>
+stream
+0.20 0.53 0.78 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Introduction to C) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Getting started) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (C is a compiled, procedural language. A compiler translates source code into an) Tj ET
+BT /F2 10 Tf 73 614 Td (executable program.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (Execution starts in main\(\). Include standard-library headers such as stdio.h for) Tj ET
+BT /F2 10 Tf 73 571 Td (input and output.) Tj ET
+BT /F1 10 Tf 56 546 Td (-) Tj ET
+BT /F2 10 Tf 73 546 Td (Statements usually end in a semicolon; braces group statements in functions and) Tj ET
+BT /F2 10 Tf 73 528 Td (control blocks.) Tj ET
+BT /F1 10 Tf 56 503 Td (-) Tj ET
+BT /F2 10 Tf 73 503 Td (Example: int main\(void\) { printf\("Hello, C!\\n"\); return 0; }) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  1 of 4) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 1027 >>
+stream
+0.20 0.53 0.78 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Introduction to C) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Variables and operators) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Declare a variable with a type before using it: int count = 3;. Common types) Tj ET
+BT /F2 10 Tf 73 614 Td (include char, int, float, and double.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (Use const for values that should not be reassigned. C distinguishes uppercase and) Tj ET
+BT /F2 10 Tf 73 571 Td (lowercase names.) Tj ET
+BT /F1 10 Tf 56 546 Td (-) Tj ET
+BT /F2 10 Tf 73 546 Td (Arithmetic uses +, -, *, /, and %. Integer division discards the fractional part.) Tj ET
+BT /F1 10 Tf 56 518 Td (-) Tj ET
+BT /F2 10 Tf 73 518 Td (Use == to compare and = to assign. Logical operators are && \(and\), || \(or\), and !) Tj ET
+BT /F2 10 Tf 73 500 Td (\(not\).) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  2 of 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 989 >>
+stream
+0.20 0.53 0.78 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Introduction to C) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Decisions and loops) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Use if / else to choose between branches. switch suits cases based on one integral) Tj ET
+BT /F2 10 Tf 73 614 Td (expression.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (A for loop is useful for a known count; while repeats while its condition is true.) Tj ET
+BT /F1 10 Tf 56 561 Td (-) Tj ET
+BT /F2 10 Tf 73 561 Td (do ... while checks its condition after the first iteration, so its body runs at) Tj ET
+BT /F2 10 Tf 73 543 Td (least once.) Tj ET
+BT /F1 10 Tf 56 518 Td (-) Tj ET
+BT /F2 10 Tf 73 518 Td (Check boundaries carefully. break exits a loop; continue skips to its next) Tj ET
+BT /F2 10 Tf 73 500 Td (iteration.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  3 of 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 1089 >>
+stream
+0.20 0.53 0.78 rg 0 757 612 35 re f
+0.12 0.16 0.23 rg
+BT /F1 22 Tf 52 713 Td (Introduction to C) Tj ET
+0.36 0.43 0.54 rg
+BT /F1 15 Tf 52 672 Td (Functions, arrays, pointers) Tj ET
+0.15 0.19 0.26 rg
+BT /F1 10 Tf 56 632 Td (-) Tj ET
+BT /F2 10 Tf 73 632 Td (Functions group reusable work. Declare a prototype before calls that precede its) Tj ET
+BT /F2 10 Tf 73 614 Td (definition.) Tj ET
+BT /F1 10 Tf 56 589 Td (-) Tj ET
+BT /F2 10 Tf 73 589 Td (C passes arguments by value. Pass an address with & and receive it through a) Tj ET
+BT /F2 10 Tf 73 571 Td (pointer to update a caller variable.) Tj ET
+BT /F1 10 Tf 56 546 Td (-) Tj ET
+BT /F2 10 Tf 73 546 Td (Array indexes start at 0 and end at length - 1. Strings are char arrays ending in) Tj ET
+BT /F2 10 Tf 73 528 Td (the null character \\0.) Tj ET
+BT /F1 10 Tf 56 503 Td (-) Tj ET
+BT /F2 10 Tf 73 503 Td (Initialize pointers; never dereference a null or invalid pointer. Reserve space) Tj ET
+BT /F2 10 Tf 73 485 Td (for a string terminator.) Tj ET
+0.58 0.63 0.70 rg
+BT /F2 9 Tf 52 34 Td (StudyStack  |  Original quick notes  |  4 of 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+12 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000021 00000 n 
+0000000070 00000 n 
+0000000145 00000 n 
+0000000283 00000 n 
+0000001325 00000 n 
+0000001463 00000 n 
+0000002542 00000 n 
+0000002680 00000 n 
+0000003720 00000 n 
+0000003859 00000 n 
+0000005001 00000 n 
+0000005077 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+5148
+%%EOF
